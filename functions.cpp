@@ -1,96 +1,14 @@
 #include <iostream>
-#include <cstdlib>
-#include <string>
-#include <cstring>
-#include <unordered_map>
 #include <fstream>
-
-#define MAX 100
+#include <cstring>
+#include "functions.h"
+#include "types.h"
 
 using namespace std;
 
-std::unordered_map<std::string , int> lever{
+unordered_map<string , int> lever{
     {"(" , 0},{"+" , 1},{"-" , 1},{"*" , 2},{"/" , 2}
 };
-
-enum ExprType {
-    NUM,
-    OP
-};
-
-struct EXPRESSION {
-    ExprType type; // 类型标记
-    union {
-        int num;
-        char op;
-    } data;
-};
-
-struct OPSTACK {
-    char data[MAX];
-    int top;
-};
-
-struct NUMSTACK {
-    int data[MAX];
-    int top;
-};
-
-void ExprWrite(EXPRESSION* expr);
-void ExprWriteFromFile(EXPRESSION* expr, const string& filename);
-void ExprPrint(EXPRESSION expr[]);
-void Transform(EXPRESSION expr_mid[] , EXPRESSION* expr_suf);
-void NumChange(EXPRESSION* expr);
-void OPStaPrint(OPSTACK sta);
-int ExprCalculate(EXPRESSION expr_suf[]);
-int NumCalculate(int num1 , int num2 , char op);
-void NUMStaPrint(NUMSTACK sta);
-
-int main(){
-    int result ;
-    EXPRESSION expr_mid[MAX] , expr_suf[MAX];
-    expr_mid[0].data.op = '#';
-    expr_suf[0].data.op = '#';
-    expr_mid[0].type = OP;
-    expr_suf[0].type = OP;
-        int choice;
-    cout << "请选择输入方式：" << endl;
-    cout << "1. 从键盘输入" << endl;
-    cout << "2. 从文件读取" << endl;
-    cout << "请输入选择（1或2）：";
-    cin >> choice;
-    
-    if (choice == 1) {
-        // 从键盘输入
-        ExprWrite(expr_mid);
-    } else if (choice == 2) {
-        // 从文件读取
-        string filename;
-        cout << "请输入文件名：";
-        cin >> filename;
-        ExprWriteFromFile(expr_mid, filename);
-    } else {
-        cout << "无效选择，默认从键盘输入" << endl;
-        ExprWrite(expr_mid);
-    }
-
-    NumChange(expr_mid);
-    
-    cout<<"输入的中缀表达式为："<<"" ;
-    ExprPrint(expr_mid);
-    
-    cout<<"将中缀表达式化成后缀表达式"<<endl ;
-    Transform( expr_mid , expr_suf );
-    
-    cout<<"最终得到的后缀表达式为："<<"" ;
-    ExprPrint(expr_suf);
-
-    cout <<"计算表达式的值"<<endl ;
-    result = ExprCalculate(expr_suf);
-
-    cout<<"计算结果为："<<"";
-    ExprPrint(expr_suf);
-}
 
 // 1.输入表达式
 void ExprWrite(EXPRESSION* expr){
